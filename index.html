@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071522"><meta name="description" content="re7 - منصة تحليل كرة القدم">
+<link rel="manifest" href="manifest.json"><title>re7 | Football Intelligence</title>
+<style>
+:root{--bg:#071522;--panel:#102438;--panel2:#183149;--line:#29465d;--txt:#f3f8fb;--muted:#a6bac9;--green:#9af06b;--cyan:#6bd7d1;--amber:#ffdb85;--red:#ff9c9c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#0c2032,#06111b 65%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:#071522ed;backdrop-filter:blur(14px);border-bottom:1px solid #1c3549;padding:calc(14px + env(safe-area-inset-top)) 17px 13px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:29px;font-weight:950;letter-spacing:1px}.brand span{color:var(--green)}.sub{font-size:9px;letter-spacing:1.8px;color:var(--muted)}
+.pill{border:1px solid #4c6945;border-radius:30px;color:var(--green);padding:6px 9px;font-size:10px}
+main{max-width:800px;margin:auto;padding:16px 14px calc(100px + env(safe-area-inset-bottom))}
+.hero{background:linear-gradient(135deg,#183a4e,#102438 65%,#1d3b35);border:1px solid #34556a;border-radius:21px;padding:19px;margin-bottom:15px}
+h1{font-size:25px;margin:10px 0 5px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{font-size:12px;line-height:1.65;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{background:#132c42;border:1px solid var(--line);border-radius:14px;padding:13px}.tile b{display:block;margin:7px 0 3px;font-size:13px}.tile small{color:var(--muted);font-size:10px}
+label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px}select,input{width:100%;background:#081a29;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:13px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+button{border:0;border-radius:11px;padding:12px 14px;background:var(--green);color:#102014;font-size:13px;font-weight:850;width:100%;cursor:pointer}
+button.secondary{background:#203b52;border:1px solid var(--line);color:var(--txt)}button:disabled{opacity:.5}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tab{white-space:nowrap;width:auto;background:#142b40;color:#d1e0ea;border:1px solid var(--line);padding:9px 13px;font-size:11px}.tab.active{background:var(--green);color:#112014}
+.hidden{display:none!important}.status{font-size:11px;color:var(--muted);padding:9px 0}.good{color:var(--green)}.warn{color:var(--amber)}
+.notice{background:#302b1c;border:1px solid #62552f;border-radius:12px;padding:10px;color:#ffe8b0;font-size:10px;line-height:1.65;margin:10px 0}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #20394e;font-size:12px}.stat:last-child{border:0}.stat b{color:var(--green);text-align:left}
+.matchrow{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:center}.team{flex:1;font-weight:750;font-size:12px}.score{color:var(--green);font-weight:900;white-space:nowrap}
+.item{padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:#0c1e2d}.itemhead{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:750}.tag{font-size:9px;border:1px solid #496345;border-radius:20px;padding:4px 7px;color:var(--green);white-space:nowrap}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#071522f5;border-top:1px solid #1d364a;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+footer button{width:auto;background:transparent;color:var(--muted);font-size:10px;padding:8px}footer button.active{color:var(--green)}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}main{padding-top:24px}}
+</style></head>
+<body>
+<header><div><div class="brand">re<span>7</span></div><div class="sub">FOOTBALL INTELLIGENCE</div></div><div class="pill">BETA 0.2</div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="pill">منصة تحليل كرة القدم</div><h1>الأرقام قبل التوقعات</h1><div class="muted">نتائج ومباريات وإحصائيات من مصدر مفتوح، وتحليل آخر خمس مباريات عند توافر البيانات.</div></div>
+ <div class="grid">
+  <div class="tile"><span>⚽</span><b>الأهداف والنتائج</b><small>النتائج ومتوسط التسجيل</small></div><div class="tile"><span>🚩</span><b>الركنيات</b><small>الإجمالي والشوطان عند التوفر</small></div>
+  <div class="tile"><span>🟨</span><b>الفاولات والبطاقات</b><small>حسب بيانات كل بطولة</small></div><div class="tile"><span>🏃</span><b>التسديدات والأوفسايد</b><small>تظهر فقط إذا وفرها المصدر</small></div>
+ </div>
+ <div class="card"><h2>مصدر البيانات</h2><div id="sourceStatus" class="status">جارٍ تحميل قائمة البطولات...</div><div class="row"><div><label>البطولة</label><select id="league"></select></div><div><label>الموسم</label><select id="season"><option value="2627">2026 / 2027</option></select></div></div><button id="loadBtn" onclick="loadLeague()">تحميل بيانات البطولة</button><div id="updated" class="status">لم يتم تحميل البيانات بعد.</div></div>
+ <div class="card"><h2>مباريات البطولة القادمة</h2><div id="fixtures" class="muted">حمّل بطولة لعرض المباريات.</div></div>
+</section>
+<section id="teams" class="hidden">
+ <div class="hero"><h1>تحليل الفريق</h1><div class="muted">آخر خمس مباريات مسجلة في ملف البطولة المحددة.</div></div>
+ <div class="card"><label>اختر الفريق</label><select id="teamSelect" onchange="showTeam()"></select><div id="teamStats" class="muted" style="margin-top:12px">حمّل بيانات بطولة أولاً.</div></div>
+</section>
+<section id="picks" class="hidden">
+ <div class="hero"><h1>اختيارات re7 اليومية</h1><div class="muted">مرشحات إحصائية تجريبية مبنية على النتائج التاريخية المتاحة، وليست ضمانًا أو نصيحة مراهنة.</div></div>
+ <div class="notice">لن نُجبر النظام على إنتاج أربعة اختيارات إذا لم تتوفر بيانات كافية. التكرار التاريخي في خمس مباريات عينة صغيرة وليس احتمالًا مضمونًا.</div>
+ <div class="card"><h2>المرشحات المتاحة</h2><div id="dailyPicks" class="muted">حمّل بطولة لبدء فحص المباريات القادمة.</div></div>
+</section>
+<section id="about" class="hidden">
+ <div class="hero"><h1>عن re7</h1><div class="muted">نسخة تجريبية مجانية تعتمد على ملفات CSV مفتوحة من Open Matchday.</div></div>
+ <div class="card"><h2>حدود البيانات</h2><div class="stat"><span>تحديث المصدر</span><b>مرة يوميًا</b></div><div class="stat"><span>النتائج والمواعيد</span><b>حسب البطولة</b></div><div class="stat"><span>الركنيات والفاولات والبطاقات والتسديدات</span><b>حسب التوفر</b></div><div class="stat"><span>الأوفسايد</span><b>قد لا يتوفر</b></div><div class="stat"><span>المباريات المباشرة</span><b>غير متاحة</b></div></div>
+ <div class="card"><h2>مصدر البيانات</h2><a style="color:var(--cyan)" href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener">Open Matchday على GitHub</a><p class="muted">البيانات للاستخدام المعلوماتي والبحثي وغير التجاري وفق شروط المصدر. راجع الترخيص قبل أي استخدام تجاري.</p></div>
+</section>
+</main>
+<footer><button class="active" onclick="showPage('home',this)">⌂ الرئيسية</button><button onclick="showPage('teams',this)">♙ الفرق</button><button onclick="showPage('picks',this)">✦ اختيارات اليوم</button><button onclick="showPage('about',this)">ⓘ حول</button></footer>
+<script>
+const RAW='https://raw.githubusercontent.com/oladeeayo/open-matchday/master';
+const DATA=RAW+'/data';
+let leagues=[],results=[],fixtures=[],currentLeague=null;
+const $=id=>document.getElementById(id);
+function showPage(id,btn){['home','teams','picks','about'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('footer button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);if(!lines.length)return [];
+ const parseLine=line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&q&&line[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
+ const head=parseLine(lines.shift());return lines.filter(x=>x.trim()).map(line=>{const vals=parseLine(line),o={};head.forEach((k,i)=>o[k]=vals[i]??'');return o});
+}
+async function getText(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.text()}
+async function init(){
+ try{
+  const md=await getText(RAW+'/LEAGUE_INDEX.md');
+  const re=/^\|\s*`([^`]+)`\s*\|\s*([^|]+)\|\s*([^|]+)\|/gm;let m;
+  while((m=re.exec(md))!==null){if(m[1]!=='Folder')leagues.push({folder:m[1],name:m[2].trim(),country:m[3].trim()})}
+  leagues=leagues.filter(x=>x.folder&&x.name&&!x.name.includes('---'));
+  $('league').innerHTML=leagues.map((l,i)=>`<option value="${i}">${esc(l.name)} — ${esc(l.country)}</option>`).join('');
+  const egypt=leagues.findIndex(l=>l.folder==='EGY_1_premier-league');$('league').value=String(egypt>=0?egypt:0);
+  $('sourceStatus').innerHTML=`<span class="good">تم تحميل ${leagues.length} بطولة من فهرس المصدر.</span>`;
+  $('updated').textContent='حمّل البطولة التي تريد تحليلها. يتم جلب أحدث ملفات المصدر عند الطلب.';
+ }catch(e){$('sourceStatus').innerHTML='<span class="warn">تعذر الاتصال بمصدر البيانات. تحقق من الإنترنت أو جرّب لاحقًا.</span>';console.error(e)}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadLeague(){
+ const i=Number($('league').value),l=leagues[i];if(!l)return;
+ const btn=$('loadBtn');btn.disabled=true;btn.textContent='جارٍ التحميل...';$('updated').textContent='يتم جلب النتائج والمواعيد...';
+ try{
+  const season=$('season').value,folder=l.folder;
+  const [r,f]=await Promise.all([
+   getText(`${DATA}/${folder}/results_${season}.csv`),
+   getText(`${DATA}/${folder}/fixtures_${season}.csv`).catch(()=> '')
+  ]);
+  results=parseCSV(r);fixtures=f?parseCSV(f):[];currentLeague=l;
+  $('updated').innerHTML=`<span class="good">تم تحميل ${results.length} نتيجة و${fixtures.length} مباراة قادمة — ${new Date().toLocaleString('ar-EG')}</span>`;
+  renderFixtures();renderTeams();renderPicks();
+ }catch(e){$('updated').innerHTML='<span class="warn">تعذر تحميل ملفات هذه البطولة أو الموسم. جرّب بطولة أخرى.</span>';results=[];fixtures=[];console.error(e)}
+ finally{btn.disabled=false;btn.textContent='تحديث بيانات البطولة'}
+}
+function num(v){if(v===undefined||v===null||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function teamMatches(team){return results.filter(x=>x.home===team||x.away===team).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
+function statsFor(team){
+ return teamMatches(team).slice(0,5).map(m=>{const home=m.home===team;return {date:m.date,opponent:home?m.away:m.home,venue:home?'داخل الأرض':'خارج الأرض',gf:num(m[home?'ft_home':'ft_away']),ga:num(m[home?'ft_away':'ft_home']),corners:num(m[home?'home_corners':'away_corners']),oppCorners:num(m[home?'away_corners':'home_corners']),fouls:num(m[home?'home_fouls':'away_fouls']),shots:num(m[home?'home_shots':'away_shots']),sot:num(m[home?'home_target':'away_target']),offsides:num(m[home?'home_offsides':'away_offsides']),yellow:num(m[home?'home_yellow':'away_yellow']),red:num(m[home?'home_red':'away_red'])}})
+}
+function avg(arr,key){const a=arr.map(x=>x[key]).filter(x=>x!==null);return a.length? a.reduce((s,v)=>s+v,0)/a.length:null}
+function fmt(v){return v===null?'غير متاح':v.toFixed(1)}
+function renderFixtures(){
+ const today=new Date().toISOString().slice(0,10),up=fixtures.filter(x=>x.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,20);
+ $('fixtures').innerHTML=up.length?up.map(m=>`<div class="item"><div class="itemhead"><span>${esc(m.date)} ${esc(m.time||'')}</span><span class="tag">${esc(currentLeague.name)}</span></div><div class="matchrow" style="margin-top:10px"><div class="team">${esc(m.home)}</div><div class="score">VS</div><div class="team">${esc(m.away)}</div></div></div>`).join(''):'لا توجد مباريات قادمة في ملف هذه البطولة حاليًا.';
+}
+function renderTeams(){
+ const names=[...new Set(results.flatMap(m=>[m.home,m.away]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ $('teamSelect').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');
+ if(names.length)showTeam();else $('teamStats').textContent='لا توجد أسماء فرق في النتائج المحملة.';
+}
+function showTeam(){
+ const team=$('teamSelect').value;if(!team)return;const ms=statsFor(team);
+ const keys=[['الأهداف المسجلة','gf'],['الأهداف المستقبلة','ga'],['الركنيات','corners'],['فاولات الفريق','fouls'],['التسديدات','shots'],['التسديدات على المرمى','sot'],['الأوفسايد','offsides'],['البطاقات الصفراء','yellow'],['البطاقات الحمراء','red']];
+ const summary=keys.map(([label,k])=>`<div class="stat"><span>${label} — متوسط آخر ${ms.length} مباريات</span><b>${fmt(avg(ms,k))}</b></div>`).join('');
+ const history=ms.map(m=>`<div class="item"><div class="itemhead"><span>${esc(m.date)} — ${esc(m.opponent)}</span><span>${m.gf??'–'} : ${m.ga??'–'}</span></div><div class="muted">${m.venue} · ركنيات: ${m.corners??'غير متاح'} · فاولات: ${m.fouls??'غير متاح'}</div></div>`).join('');
+ $('teamStats').innerHTML=`<h3>${esc(team)}</h3>${summary}<h3 style="margin-top:15px">آخر المباريات</h3>${history||'لا توجد مباريات سابقة.'}<div class="notice">القيم الفارغة تعني أن المصدر لم يوفر الإحصائية، وليست صفرًا.</div>`;
+}
+function renderPicks(){
+ const today=new Date().toISOString().slice(0,10),up=fixtures.filter(x=>x.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ let candidates=[];
+ for(const m of up){
+  const h=statsFor(m.home),a=statsFor(m.away);if(h.length<5||a.length<5)continue;
+  const hg=avg(h,'gf'),ag=avg(a,'gf'),hc=avg(h,'corners'),ac=avg(a,'corners'),hf=avg(h,'fouls'),af=avg(a,'fouls'),hs=avg(h,'shots'),as=avg(a,'shots');
+  if(hg!==null&&ag!==null)candidates.push({match:m,market:'متوسط الأهداف التاريخي للفريقين',value:(hg+ag)/2,detail:`${m.home}: ${hg.toFixed(1)} · ${m.away}: ${ag.toFixed(1)}`,sample:'5 مباريات لكل فريق'});
+  if(hc!==null&&ac!==null)candidates.push({match:m,market:'متوسط الركنيات التاريخي',value:hc+ac,detail:`${m.home}: ${hc.toFixed(1)} · ${m.away}: ${ac.toFixed(1)}`,sample:'5 مباريات لكل فريق'});
+  if(hf!==null&&af!==null)candidates.push({match:m,market:'متوسط الفاولات التاريخي',value:hf+af,detail:`${m.home}: ${hf.toFixed(1)} · ${m.away}: ${af.toFixed(1)}`,sample:'5 مباريات لكل فريق'});
+  if(hs!==null&&as!==null)candidates.push({match:m,market:'متوسط التسديدات التاريخي',value:hs+as,detail:`${m.home}: ${hs.toFixed(1)} · ${m.away}: ${as.toFixed(1)}`,sample:'5 مباريات لكل فريق'});
+ }
+ candidates=candidates.sort((x,y)=>y.value-x.value).slice(0,4);
+ $('dailyPicks').innerHTML=candidates.length?candidates.map((p,i)=>`<div class="item"><div class="itemhead"><span>اختيار ${i+1}: ${esc(p.market)}</span><span class="tag">مرشح إحصائي</span></div><p style="font-size:12px;font-weight:750">${esc(p.match.home)} × ${esc(p.match.away)}</p><div class="stat"><span>المتوسط المحسوب</span><b>${p.value.toFixed(1)}</b></div><div class="muted">${esc(p.detail)}<br>العينة: ${p.sample}. هذا متوسط وصفي وليس احتمال نجاح.</div></div>`).join(''):'لا توجد أربعة مرشحات كافية حاليًا. يلزم توفر 5 مباريات وإحصائيات مكتملة لكل فريق.';
+}
+init();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
